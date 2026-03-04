@@ -20,8 +20,8 @@ const result = await sdk.loadScores([
 ]);
 
 console.log("Scores:", result.scores);
-
-
+```
+```
 {
   scores: [
     { id: "PGS000001", trait_reported: "Breast cancer" },
@@ -38,8 +38,9 @@ console.log("Scores:", result.scores);
     }
   }
 }
-
+```
 ---
+
 
 ## Workflow
 
