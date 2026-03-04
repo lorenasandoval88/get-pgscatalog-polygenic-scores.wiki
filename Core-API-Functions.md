@@ -9,6 +9,38 @@ This function first attempts to load requested scores from the cached dataset
 `pgs:all-score-summary`. If the requested IDs are not present in the cache, it fetches the missing scores from the **PGS Catalog REST API**.
 
 The function also computes summary statistics for the retrieved scores.
+---
+
+## Example 
+
+### Fetch one or more scores by id
+
+```
+const result = await sdk.loadScores([
+  "PGS000001",
+  "PGS000002",
+  "PGS000003"
+]);
+
+console.log("Scores:", result.scores);
+
+
+{
+  scores: [
+    { id: "PGS000001", trait_reported: "Breast cancer" },
+    { id: "PGS000002", trait_reported: "Coronary artery disease" }
+  ],
+  summary: {
+    totalScores: 2,
+    uniqueTraits: 2,
+    variants: {
+      min: 28,
+      max: 313,
+      mean: 170.5,
+      median: 170
+    }
+  }
+}
 
 ---
 
@@ -43,36 +75,12 @@ When `loadScores()` runs, it performs the following steps:
 
 7. **Return results (JSON)**
 
----
-
-## Example 
-
-### Fetch one or more scores by id
-
 ```
-const result = await sdk.loadScores([
-  "PGS000001",
-  "PGS000002",
-  "PGS000003"
-]);
+## Key Features
 
-console.log("Scores:", result.scores);
-console.log("Summary:", result.summary);
-```
-
-{
-  scores: [
-    { id: "PGS000001", trait_reported: "Breast cancer" },
-    { id: "PGS000002", trait_reported: "Coronary artery disease" }
-  ],
-  summary: {
-    totalScores: 2,
-    uniqueTraits: 2,
-    variants: {
-      min: 28,
-      max: 313,
-      mean: 170.5,
-      median: 170
-    }
-  }
-}
+Uses local cache first for faster loading
+Fetches only missing scores
+Supports single or multiple IDs
+Automatically cleans and deduplicates inputs
+Computes summary statistics for the retrieved subset
+Handles API errors gracefully
