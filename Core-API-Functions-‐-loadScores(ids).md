@@ -80,7 +80,7 @@ When `loadScores()` runs, it performs the following steps:
 
 7. **Return results (JSON)**
 
-```
+
 ## Key Features
 
 Uses local cache first for faster loading
