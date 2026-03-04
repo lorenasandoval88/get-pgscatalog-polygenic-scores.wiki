@@ -13,6 +13,8 @@ The function also computes summary statistics for the retrieved scores.
 ### Fetch one or more scores by id
 
 ```
+
+
 const result = await sdk.loadScores([
   "PGS000001",
   "PGS000002",
