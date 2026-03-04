@@ -91,7 +91,7 @@ When `getScoresPerTrait()` runs, it performs the following steps:
 
 6. **Build trait-linked dataset**
 
-trait → pgs_ids → score metadata → summary
+   - trait → pgs_ids → score metadata → summary
 
 7. **Store results**
    - Save dataset in LocalForage cache
