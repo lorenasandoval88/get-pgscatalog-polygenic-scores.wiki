@@ -12,7 +12,10 @@ Fetch metadata for a **single PGS score**.
 
 id : string
 
+```
 Example:
+### Returns
+```
 
 ### Returns
 ```
