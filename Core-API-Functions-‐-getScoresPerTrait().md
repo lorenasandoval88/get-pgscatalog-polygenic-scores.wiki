@@ -56,3 +56,55 @@ console.log(result.scoresPerTrait);
   }
 }
 ```
+
+## Related Functions
+
+| Function | Purpose |
+|---|---|
+| `loadScores()` | Retrieve full metadata for specific PGS IDs |
+| `getTraitToPgsIdsFromTraitSummary()` | Extract trait → PGS ID mapping from trait summary |
+| `getStoredScoreSummary()` | Retrieve cached summary datasets |
+| `loadTraitStats()` | Build the trait summary cache required by this function |
+
+---
+
+## Workflow
+
+When `getScoresPerTrait()` runs, it performs the following steps:
+
+1. **Check cache**
+   - Reads cached dataset `pgs:scores-per-trait-summary`
+
+2. **Return cache if available**
+   - If cache exists and `forceRefresh` is `false`, return cached result
+
+3. **Load trait summary**
+   - Retrieve cached trait summary (`pgs:trait-summary`)
+
+4. **Extract trait → PGS ID mapping**
+   - Use `getTraitToPgsIdsFromTraitSummary()`
+
+5. **Retrieve scores per trait**
+   - For each trait:
+     - Retrieve associated PGS IDs
+     - Call `loadScores()` to load full score metadata
+
+6. **Build trait-linked dataset**
+
+trait → pgs_ids → score metadata → summary
+
+7. **Store results**
+   - Save dataset in LocalForage cache
+
+8. **Return results**
+
+---
+
+## Key Features
+
+- Links **traits to their associated polygenic scores**
+- Uses **existing cached datasets when possible**
+- Supports **incremental trait processing with `maxTraits`**
+- Enables **trait-level exploration of PGS metadata**
+- Automatically builds **summary statistics for each trait**
+- Stores results in **LocalForage persistent cache**
