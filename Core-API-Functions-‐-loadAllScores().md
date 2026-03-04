@@ -1,39 +1,25 @@
-export async function loadAllScores() {
-	console.log("loadAllScores():Loading scores function...");
-	const results = {
-		scores: [],
-		summary: null,
-	};
+## loadAllScores()
 
-	const cached = await getStoredScoreSummary(ALL_SCORE_SUMMARY_KEY);
-	console.log("loadAllScores():Cached score summary:", cached);
+Retrieve **all Polygenic Scores (PGS)** from the PGS Catalog while **prioritizing the local cache**.
 
-	try {
-		if (cached?.summary && isCacheWithinMonths(cached.savedAt, 3)) {
-			results.summary = cached.summary;
-			results.scores = cached.scores ?? [];
-	
-			return results;
-		}
+This function first attempts to load the complete PGS dataset from the cached dataset  
+`pgs:all-score-summary`.
 
-		const scores = await fetchAllScores({ pageSize: 200 });
-		const summary = computeSummary(scores);
-		results.scores = scores;
-		results.summary = summary;
-		await saveScoreSummary(results, ALL_SCORE_SUMMARY_KEY);
-		console.log("------------------------------");
-		console.log("Total scores fetched:", scores.length);
-		// console.log("Fetched scores data:", scores);
-		// console.log("Summary:", summary);
+If the cache is missing or older than **3 months**, the function fetches all scores from the **PGS Catalog REST API**, computes summary statistics, and stores the results locally using **LocalForage**.
 
-		return results;
-	} catch (error) {
-		if (cached?.summary) {
-			results.summary = cached.summary;
-			results.scores = cached.scores ?? [];
+The function returns both:
 
-		} 
-		console.error(error);
-		return results;
-	}
-}
+- the full list of PGS scores
+- a computed summary of the dataset
+
+---
+
+## Example
+
+### Load all PGS scores
+
+```javascript
+const result = await sdk.loadAllScores();
+
+console.log("Scores:", result.scores);
+console.log("Summary:", result.summary);
