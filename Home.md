@@ -18,3 +18,45 @@ If cached data exists and is **less than 3 months old**, it is used immediately.
 
 ### Step 3 — Fetch From PGS Catalog API
 If cache is missing or outdated, the SDK retrieves score metadata from:
+the [**PGS Catalog REST API**](https://www.pgscatalog.org/rest)
+
+### Step 4 — Compute Summary Statistics
+The SDK computes summary statistics including:
+
+- total number of PGS scores
+- number of unique traits
+- variant count statistics
+- score counts per trait
+- release year distribution
+
+### Step 5 — Cache Results
+The retrieved scores and computed summaries are stored locally using **LocalForage**.
+
+### Step 6 — Render Statistics and Visualizations
+If used in a UI environment, the SDK can render:
+
+- score summary statistics
+- trait distribution charts (Plotly)
+- trait-linked score summaries
+
+---
+
+# Data Source
+
+PGS Catalog REST API
+
+https://www.pgscatalog.org/rest/
+
+---
+
+# Core API Functions
+
+---
+
+# Score Retrieval Functions
+
+## `fetchOneScore(id)`
+
+Fetch metadata for a **single PGS score**.
+
+### Parameters
