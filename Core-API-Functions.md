@@ -13,12 +13,7 @@ Fetch metadata for a **single PGS score**.
 id : string
 
 ```
-Example:
-### Returns
-```
 
-### Returns
-```
 JSON metadata describing the polygenic score.
 
 ### Example
@@ -26,3 +21,4 @@ JSON metadata describing the polygenic score.
 ```javascript
 const score = await sdk.fetchOneScore("PGS000001");
 ```
+
