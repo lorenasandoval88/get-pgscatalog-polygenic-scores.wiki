@@ -1,9 +1,6 @@
-Welcome to the get-pgscatalog-polygenic-scores wiki!
-
-
 # get-pgscatalog-polygenic-scores SDK
 
-JavaScript SDK for retrieving and summarizing **Polygenic Scores (PGS)** from the **PGS Catalog REST API**, with **browser caching using LocalForage**.
+JavaScript SDK for retrieving and summarizing **Polygenic Scores (PGS)** from the [**PGS Catalog REST API**](https://www.pgscatalog.org/rest), with **browser caching using LocalForage**.
 
 The SDK enables browser-based exploration of PGS metadata and trait associations without requiring server-side infrastructure.
 
