@@ -1,8 +1,8 @@
 
 Retrieve one or more **Polygenic Scores (PGS)** from the PGS Catalog while **prioritizing the local cache**.
 
-This function first attempts to load requested scores from the cached dataset  
-`pgs:all-score-summary`. If the requested IDs are not present in the cache, it fetches the missing scores from the **PGS Catalog REST API**.
+This function first attempts to load requested scores from the cached dataset `pgs:all-score-summary`. 
+If the requested IDs are not present in the cache, it fetches the missing scores from the **PGS Catalog REST API**.
 
 The function also computes summary statistics for the retrieved scores.
 
