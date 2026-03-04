@@ -1,25 +1,82 @@
 Core API Functions
 
 ---
+## loadScores(ids)
 
-# Score Retrieval Functions
+Retrieve one or more **Polygenic Scores (PGS)** from the PGS Catalog while **prioritizing the local cache**.
 
-## `fetchOneScore(id)`
+This function first attempts to load requested scores from the cached dataset  
+`pgs:all-score-summary`. If the requested IDs are not present in the cache, it fetches the missing scores from the **PGS Catalog REST API**.
 
-Fetch metadata for a **single PGS score**.
+The function also computes summary statistics for the retrieved scores.
 
-### Parameters
+---
 
-id : string
+## Workflow
 
+When `loadScores()` runs, it performs the following steps:
 
+1. **Normalize input IDs**
+   - Accepts a single ID or an array of IDs
+   - Converts input to a cleaned array
+   - Removes empty values
+   - Removes duplicates
 
-### Example
+2. **Check cached dataset**
+   - Reads cached dataset `pgs:all-score-summary`
+   - Ensures cache is **less than 3 months old**
 
-```javascript
-const score = await sdk.fetchOneScore("PGS000001");
+3. **Extract scores from cache**
+   - Builds a lookup map of cached scores by ID
+   - Retrieves requested scores from cache if available
+
+4. **Fetch missing scores**
+   - If some IDs are missing from the cache
+   - Fetch only the missing IDs from the API using `fetchScores()`
+
+5. **Combine results**
+   - Merge cached scores and newly fetched scores
+   - Maintain the original request order
+
+6. **Compute summary**
+   - Generate summary statistics using `computeSummary()`
+
+7. **Return results**
+
+Returned object:
+
+{scores: Array,summary: Object}
+
+---
+
+## Example 
+
+### Fetch one or more scores by id
+
+```
+const result = await sdk.loadScores([
+  "PGS000001",
+  "PGS000002",
+  "PGS000003"
+]);
+
+console.log("Scores:", result.scores);
+console.log("Summary:", result.summary);
 ```
 
-### Returns
-JSON metadata describing the polygenic score.
-
+{
+  scores: [
+    { id: "PGS000001", trait_reported: "Breast cancer" },
+    { id: "PGS000002", trait_reported: "Coronary artery disease" }
+  ],
+  summary: {
+    totalScores: 2,
+    uniqueTraits: 2,
+    variants: {
+      min: 28,
+      max: 313,
+      mean: 170.5,
+      median: 170
+    }
+  }
+}
