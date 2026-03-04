@@ -41,11 +41,7 @@ When `loadScores()` runs, it performs the following steps:
 6. **Compute summary**
    - Generate summary statistics using `computeSummary()`
 
-7. **Return results**
-
-Returned object:
-
-{scores: Array,summary: Object}
+7. **Return results (JSON)**
 
 ---
 
