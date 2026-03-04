@@ -83,9 +83,9 @@ When `loadScores()` runs, it performs the following steps:
 
 ## Key Features
 
-Uses local cache first for faster loading
-Fetches only missing scores
-Supports single or multiple IDs
-Automatically cleans and deduplicates inputs
-Computes summary statistics for the retrieved subset
-Handles API errors gracefully
+- Uses **local cache first** for faster loading  
+- Fetches **only missing scores** from the PGS Catalog API  
+- Supports **single ID or multiple IDs** as input  
+- Automatically **cleans and deduplicates input IDs**  
+- Computes **summary statistics for the retrieved score subset**  
+- Handles **API errors gracefully** and returns available results
