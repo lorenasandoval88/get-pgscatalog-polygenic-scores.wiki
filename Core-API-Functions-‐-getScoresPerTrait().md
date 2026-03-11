@@ -23,6 +23,8 @@ The function prioritizes **cached trait-linked score data** stored in
 ### Load scores grouped by trait
 
 ```javascript
+const sdk = await import("https://lorenasandoval88.github.io/get-pgscatalog-scores/dist/sdk.mjs");
+
 const result = await sdk.getScoresPerTrait();
 
 console.log(result.scoresPerTrait);
