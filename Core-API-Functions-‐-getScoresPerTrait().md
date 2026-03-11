@@ -32,7 +32,9 @@ console.log(result.scoresPerTrait);
 
 ### Limit number of traits processed
 
-```
+```javascript
+const sdk = await import("https://lorenasandoval88.github.io/get-pgscatalog-scores/dist/sdk.mjs");
+
 const result = await sdk.getScoresPerTrait({
   maxTraits: 10
 });
