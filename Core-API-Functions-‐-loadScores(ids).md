@@ -21,6 +21,7 @@ const result = await sdk.loadScores([
 
 console.log("Scores:", result.scores);
 ```
+
 ```
 {
   scores: [
