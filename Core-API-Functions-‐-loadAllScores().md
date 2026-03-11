@@ -25,3 +25,4 @@ const result = await sdk.loadAllScores();
 
 console.log("Scores:", result.scores);
 console.log("Summary:", result.summary);
+```
