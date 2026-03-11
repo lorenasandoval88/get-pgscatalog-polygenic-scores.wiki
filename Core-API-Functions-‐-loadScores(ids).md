@@ -40,14 +40,7 @@ console.log("Scores:", result.scores);
   }
 }
 ```
-## Related Functions
 
-| Function | Purpose |
-|--------|--------|
-| `fetchScores()` | Fetch one or more polygenic scores from the PGS Catalog REST API |
-| `computeSummary()` | Generate summary statistics for a collection of PGS scores |
-| `getStoredScoreSummary()` | Retrieve cached score data from LocalForage storage |
-| `isCacheWithinMonths()` | Check whether cached data is still valid based on its age |
 
 ---
 ## Workflow
@@ -90,3 +83,12 @@ When `loadScores()` runs, it performs the following steps:
 - Automatically **cleans and deduplicates input IDs**  
 - Computes **summary statistics for the retrieved score subset**  
 - Handles **API errors gracefully** and returns available results
+---
+## Related Functions
+
+| Function | Purpose |
+|--------|--------|
+| `fetchScores()` | Fetch one or more polygenic scores from the PGS Catalog REST API |
+| `computeSummary()` | Generate summary statistics for a collection of PGS scores |
+| `getStoredScoreSummary()` | Retrieve cached score data from LocalForage storage |
+| `isCacheWithinMonths()` | Check whether cached data is still valid based on its age |
