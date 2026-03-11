@@ -13,6 +13,7 @@ The function also computes summary statistics for the retrieved scores.
 ### Fetch one or more scores by id
 
 ```
+const sdk = await import("https://lorenasandoval88.github.io/get-pgscatalog-scores/dist/sdk.mjs");
 const result = await sdk.loadScores([
   "PGS000001",
   "PGS000002",
