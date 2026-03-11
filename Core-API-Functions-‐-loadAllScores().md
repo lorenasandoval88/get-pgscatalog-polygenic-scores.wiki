@@ -19,6 +19,8 @@ The function returns both:
 ### Load all PGS scores
 
 ```javascript
+const sdk = await import("https://lorenasandoval88.github.io/get-pgscatalog-scores/dist/sdk.mjs");
+
 const result = await sdk.loadAllScores();
 
 console.log("Scores:", result.scores);
