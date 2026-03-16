@@ -1,18 +1,16 @@
-The limitStorage function is a cache eviction manager for LocalForage (IndexedDB) storage. Here's what it does:
-
-Scans all stored entries with the pgs:id- key prefix, tallying their byte sizes.
-Exits early if the total is under the 300 MB cap (MAX_PGS_CACHE_BYTES).
-If over the limit, it evicts entries in this priority order:
-First: entries whose PGS IDs are not in the current request (stale/unneeded cache) — oldest first.
-Then (only if still over): entries whose IDs are in the current request — oldest first.
-Stops evicting as soon as total storage drops below 300 MB.
-In short: it keeps the IndexedDB cache from exceeding 300 MB by preferentially removing old, unrequested PGS score files before touching currently-needed ones.
-
 ## getTxts()
 
-Retrieve **polygenic scores grouped by trait** using cached trait summaries and score metadata.
+### Purpose
 
-This function links **traits → associated PGS IDs → full score metadata**, allowing applications to explore polygenic scores by phenotype.
+Fetches and parses PGS Catalog scoring files by ID, with automatic caching (IndexedDB via localforage).
+
+### What it does:
+Accepts an array of PGS IDs
+Checks local cache for each ID
+If not cached: fetches the .txt.gz file from PGS Catalog FTP, decompresses, parses, and caches it
+Runs cache eviction to stay under 300 MB limit
+Returns an array of parsed score objects
+
 
 The function prioritizes **cached trait-linked score data** stored in  
 `pgs:scores-per-trait-summary`. If the cache is missing or `forceRefresh` is enabled, the function rebuilds the dataset using the trait summary cache and the `loadScores()` function.
@@ -35,39 +33,31 @@ The function prioritizes **cached trait-linked score data** stored in
 ```javascript
 const sdk = await import("https://lorenasandoval88.github.io/get-pgscatalog-scores/dist/sdk.mjs");
 
-const result = await sdk.getScoresPerTrait();
+// Fetch scoring files for two PGS IDs
+const scores = await sdk.getTxts(["PGS000001", "PGS000050"]);
 
-console.log(result.scoresPerTrait);
-```
-
-### Limit number of traits processed
-
-```javascript
-const sdk = await import("https://lorenasandoval88.github.io/get-pgscatalog-scores/dist/sdk.mjs");
-
-const result = await sdk.getScoresPerTrait({
-  maxTraits: 10
-});
-
-console.log(result.scoresPerTrait);
+// Access the first score's data
+console.log(scores[0].meta.trait_reported);  // e.g., "Coronary artery disease"
+console.log(scores[0].cols);                  // Column headers
+console.log(scores[0].dt.length);             // Number of variants
 ```
 
 ## Example Result
 ```
 {
-  "savedAt": "2026-03-04T21:40:00Z",
-  "processedTraits": 100,
-  "totalTraitEntries": 1727,
-  "scoresPerTrait": {
-    "Breast cancer": {
-      "pgs_ids": ["PGS000001", "PGS000123"],
-      "scores": [...],
-      "summary": {
-        "totalScores": 2,
-        "uniqueTraits": 1
-      }
-    }
-  }
+  id: "PGS000001",           // PGS ID
+  txt: "...",                // Raw file content
+  meta: {                    // Parsed header metadata
+    pgs_id: "PGS000001",
+    trait_reported: "...",
+    // ...other #key=value pairs
+  },
+  cols: ["rsID", "chr_name", "chr_position", "effect_allele", "effect_weight", ...],
+  dt: [                      // Parsed data rows
+    ["rs123", "1", 12345, "A", 0.0023, ...],
+    ...
+  ],
+  cachedAt: 1710612345678    // Cache timestamp
 }
 ```
 
@@ -122,5 +112,15 @@ When `getScoresPerTrait()` runs, it performs the following steps:
 - Enables **trait-level exploration of PGS metadata**
 - Automatically builds **summary statistics for each trait**
 - Stores results in **LocalForage persistent cache**
+
+The limitStorage function is a cache eviction manager for LocalForage (IndexedDB) storage. Here's what it does:
+
+Scans all stored entries with the pgs:id- key prefix, tallying their byte sizes.
+Exits early if the total is under the 300 MB cap (MAX_PGS_CACHE_BYTES).
+If over the limit, it evicts entries in this priority order:
+First: entries whose PGS IDs are not in the current request (stale/unneeded cache) — oldest first.
+Then (only if still over): entries whose IDs are in the current request — oldest first.
+Stops evicting as soon as total storage drops below 300 MB.
+In short: it keeps the IndexedDB cache from exceeding 300 MB by preferentially removing old, unrequested PGS score files before touching currently-needed ones.
 
 
